@@ -4,11 +4,16 @@ section.hero {
     padding: 2.5rem 2rem;
     margin-inline: auto;
 
-    h1 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden; /* todas as coisas que estiverem fora serão desconsideradas */
+
+    & h1 {
         max-width: 40rem;
     }
 
-    h1 div {
+    & h1 div {
         display: inline-block; /* em algum momento ela vai ficar em linha */
         overflow: hidden;
         height: 5rem;
@@ -16,20 +21,20 @@ section.hero {
         vertical-align: bottom;
     }
 
-    h1 span:nth-child(1),
-    h1 span:nth-child(4) {
+    & h1 span:nth-child(1),
+    & h1 span:nth-child(4) {
         color: var(--snitap-sky-mid);
     }
-    h1 span:nth-child(2) {
+    & h1 span:nth-child(2) {
         color: var(--snitap-joy-mid);
     }
-    h1 span:nth-child(3) {
+    & h1 span:nth-child(3) {
         color: var(--snitap-leaf-mid);
     }
 
-    h1 span {
+    & h1 span {
         display: block;
-        animation: slideUp 6s infinite ease; /* aqui eu defini a animação que eu criei com a @keyframes, para a animation funcionar precisa de pelo menos o nome da animação e o tempo de execução, foi add o infinit pq ela e uma animação infinita que sempre vai se repetir */
+        animation: slideUp 5s 2s infinite ease; /* aqui eu defini a animação que eu criei com a @keyframes, para a animation funcionar precisa de pelo menos o nome da animação e o tempo de execução, foi add o infinit pq ela e uma animação infinita que sempre vai se repetir */
     }
 
     /* buttons */
@@ -72,6 +77,76 @@ section.hero {
             0 36px 15px rgb(0 0 0 / .01)
             ;
         }
+    }
+
+    /* patins */
+    & > div:nth-child(2) {
+        display: block;
+        width: 100%;
+        max-width: 30.5rem;
+        height: 30.5rem;
+
+        & .content { /* essa caixa se diz respeito a animação, e essa caixa serve para proteger caso no futuro tenha outras modificações ao redor dela e ela vai permanecer da mesma forma */
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        & img {
+            position: absolute;
+            width: 100%;
+        }
+
+        & img[src*="ellipse"] {
+            width: 94%;
+            top: 3%;
+            left: 3%;
+
+            transform: translateX(200%); /* e como se eu estivesse jogando para fora da parte da animação e de dentro da caixa */
+            animation: slideIn 3s 200ms ease forwards;
+        }
+
+        & img[src*="patins"] {
+            z-index: 1; /* o patins vai ficar em cima das outras imagens , ou seja na frente delas */
+
+            transform: translateX(200%);
+            animation: slideIn 3s ease forwards;
+        }
+
+        & img[src*="stars-1"] {
+            max-width: 5.5rem;
+            top: 30%;
+            z-index: 0;
+
+            opacity: 0;
+            transform: translateX(400%);
+            animation: slideIn 2s 800ms ease both, appear 100ms 800ms both;
+        }
+
+        & img[src*="stars-2"] {
+            max-width: 2.5rem;
+            right: 0;
+            bottom: 35%;
+            
+            transform: translateX(400%);
+            animation: slideIn 2.2s 800ms ease both;
+        }
+    }
+}
+
+@keyframes slideIn {
+    50% {
+        transform: translateX(-20px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+@keyframes appear {
+    to {
+        opacity: 1;
     }
 }
 
